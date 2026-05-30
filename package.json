@@ -1,6 +1,9 @@
 {
-    "name": "laravel-rix",
+    "name": "@rikcon/laravel-rix",
     "version": "7.3.1",
+    "publishConfig": {
+        "access": "public"
+    },
     "description": "The power of Rspack, distilled for the rest of us.",
     "main": "src/index.js",
     "types": "types/index.d.ts",

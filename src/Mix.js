@@ -80,7 +80,7 @@ class Mix {
     async build() {
         if (!this.booted) {
             console.warn(
-                'Mix was not set up correctly. Please ensure you import or require laravel-rix in your mix config.'
+                'Mix was not set up correctly. Please ensure you import or require @rikcon/laravel-rix in your mix config.'
             );
 
             this.boot();
@@ -135,7 +135,7 @@ class Mix {
     }
 
     /**
-     * @return {import("laravel-rix").Api}
+     * @return {import("@rikcon/laravel-rix").Api}
      */
     get api() {
         if (!this._api) {
