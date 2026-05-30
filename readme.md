@@ -1,9 +1,9 @@
 # Laravel Rix
 
 <p align="center">
-<a href="https://www.npmjs.com/package/laravel-rix"><img src="https://img.shields.io/node/v/laravel-rix.svg" alt="Node"></a>
-<a href="https://www.npmjs.com/package/laravel-rix"><img src="https://img.shields.io/npm/v/laravel-rix.svg" alt="NPM"></a>
-<a href="https://www.npmjs.com/package/laravel-rix"><img src="https://img.shields.io/npm/l/laravel-rix.svg" alt="License"></a>
+<a href="https://www.npmjs.com/package/@rikcon/laravel-rix"><img src="https://img.shields.io/node/v/@rikcon/laravel-rix.svg" alt="Node"></a>
+<a href="https://www.npmjs.com/package/@rikcon/laravel-rix"><img src="https://img.shields.io/npm/v/@rikcon/laravel-rix.svg" alt="NPM"></a>
+<a href="https://www.npmjs.com/package/@rikcon/laravel-rix"><img src="https://img.shields.io/npm/l/@rikcon/laravel-rix.svg" alt="License"></a>
 </p>
 
 ## Introduction
@@ -29,14 +29,14 @@ The power of Rspack, distilled for the rest of us.
 ## Installation
 
 ```bash
-npm install --save-dev laravel-rix
+npm install --save-dev @rikcon/laravel-rix
 ```
 
 Your `webpack.mix.js` and the `mix` CLI command work as before — only the
 import changes:
 
 ```js
-const mix = require('laravel-rix');
+const mix = require('@rikcon/laravel-rix');
 
 mix.js('resources/js/app.js', 'public/js')
     .vue({ version: 2 })

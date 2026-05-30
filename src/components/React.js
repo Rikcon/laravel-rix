@@ -3,7 +3,7 @@ const { Component } = require('./Component');
 const File = require('../File');
 
 module.exports = class React extends Component {
-    /** @type {import('laravel-rix').ReactConfig} */
+    /** @type {import('@rikcon/laravel-rix').ReactConfig} */
     options = {
         extractStyles: false
     };
@@ -34,7 +34,7 @@ module.exports = class React extends Component {
     /**
      * Register the component.
      *
-     * @param {import('laravel-rix').ReactConfig} options
+     * @param {import('@rikcon/laravel-rix').ReactConfig} options
      */
     register(options = {}) {
         if (
