@@ -2,7 +2,7 @@ let semver = require('semver');
 let { concat, mapValues } = require('lodash');
 let { Component } = require('./Component');
 let { CssExtractRspackPlugin } = require('@rspack/core');
-let PostCssPluginsFactory = require('../PostCssPluginsFactory');
+let CssTransformLoader = require('../CssTransformLoader');
 
 class CssWebpackConfig extends Component {
     passive = true;
@@ -156,15 +156,7 @@ class CssWebpackConfig extends Component {
                     modules: useCssModules
                 }
             },
-            {
-                loader: this.context.resolve('postcss-loader'),
-                options: {
-                    postcssOptions: {
-                        plugins: new PostCssPluginsFactory(this.context).load(),
-                        hideNothingWarning: true
-                    }
-                }
-            },
+            new CssTransformLoader(this.context).loader(),
             rule.loader,
             ...CssWebpackConfig.beforeLoaders({
                 context: this.context,

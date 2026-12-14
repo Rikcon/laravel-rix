@@ -4,6 +4,7 @@
 -   [Add PostCSS Plugins](#add-postcss-plugins)
     -   [Apply Plugins Globally](#apply-plugins-globally)
     -   [Use a PostCSS Config File](#use-a-postcss-config-file)
+-   [PostCSS and Build Speed](#postcss-and-build-speed)
 
 ### Basic Usage
 
@@ -126,3 +127,7 @@ When you're ready, compile your code as usual (`npx mix`), and you'll find a `/d
 ```
 
 Perfect!
+
+### PostCSS and Build Speed
+
+Without PostCSS plugins or a PostCSS config, Mix prefixes and minifies CSS with Rspack's native LightningCSS loader. As soon as you add plugins (via `mix.postCss()`, `mix.sass()`'s fourth argument, or `mix.options({ postCss })`) or a PostCSS config file, the affected stylesheets go through `postcss-loader` instead, which is somewhat slower. Only add PostCSS when you need a plugin LightningCSS doesn't cover. See [CSS post-processing](css.md#post-processing-prefixing-and-minification).

@@ -1,3 +1,4 @@
+const path = require('path');
 const { Component } = require('./Component');
 
 module.exports = class Notifications extends Component {
@@ -15,18 +16,14 @@ module.exports = class Notifications extends Component {
             return [];
         }
 
-        const WebpackNotifierPlugin = require('webpack-notifier');
+        const NotifierPlugin = require('../webpackPlugins/NotifierPlugin');
 
         return [
-            new WebpackNotifierPlugin({
+            new NotifierPlugin({
                 appID: 'Laravel RIX',
                 title: 'Laravel RIX',
                 alwaysNotify: this.context.config.notifications.onSuccess,
-                timeout: false,
-                hint: process.platform === 'linux' ? 'int:transient:1' : undefined,
-                contentImage: this.context.paths.root(
-                    'node_modules/laravel-mix/icons/laravel.png'
-                )
+                contentImage: path.resolve(__dirname, '../../icons/laravel.png')
             })
         ];
     }

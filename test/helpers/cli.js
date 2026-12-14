@@ -70,7 +70,7 @@ export function cli(opts) {
             ' '
         );
         let result = {
-            /** @type {import('child_process').ExecException | null} */
+            /** @type {Error | null} */
             error: null,
 
             /** @type {NodeJS.Signals | null} */

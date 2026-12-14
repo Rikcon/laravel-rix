@@ -33,21 +33,15 @@ class Task {
     watch(usePolling = false) {
         if (this.isBeingWatched) return;
 
-        let files = this.files.get();
-        let watcher = chokidar
-            .watch(files, { usePolling, persistent: true })
+        // chokidar 6 handles atomic (write temp file + rename) saves itself
+        // via its default `atomic` option, so the old `raw`/`rename`
+        // re-watch workaround (paulmillr/chokidar#591) is no longer needed.
+        chokidar
+            .watch(this.files.get(), {
+                backend: usePolling ? 'polling' : 'auto',
+                persistent: true
+            })
             .on('change', this.onChange.bind(this));
-
-        // Workaround for issue with atomic writes.
-        // See https://github.com/paulmillr/chokidar/issues/591
-        if (!usePolling) {
-            watcher.on('raw', event => {
-                if (event === 'rename') {
-                    watcher.unwatch(files);
-                    watcher.add(files);
-                }
-            });
-        }
 
         this.isBeingWatched = true;
     }

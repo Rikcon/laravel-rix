@@ -44,6 +44,7 @@
 - [Aliases](aliases.md)
 - [OS Notifications](os-notifications.md)
 - [Custom Webpack Configuration](quick-webpack-configuration.md)
+- [Build Cache](build-cache.md)
 
 ## Plugin Development
 

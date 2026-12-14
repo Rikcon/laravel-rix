@@ -5,7 +5,7 @@
 
 import * as webpack from 'webpack';
 import { Options } from 'ts-loader';
-import { TransformOptions as BabelConfig } from '@babel/core';
+import { InputOptions as BabelConfig } from '@babel/core';
 import { Options as BrowserSyncConfig } from './browsersync';
 import * as ExtractTypes from './extract';
 import { MixConfig } from './config';

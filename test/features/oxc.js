@@ -40,7 +40,7 @@ test('it passes oxc options through', async t => {
     t.deepEqual(loader.options.jsx, { runtime: 'automatic' });
 });
 
-test('it does not replace babel-loader when mix.oxc() is not called', async t => {
+test('it does not touch the JS loader when mix.oxc() is not called', async t => {
     const { mix, webpack } = context(t);
 
     mix.js('js/app.js', 'dist/js');
@@ -53,7 +53,8 @@ test('it does not replace babel-loader when mix.oxc() is not called', async t =>
     const uses = Array.isArray(jsRule.use) ? jsRule.use : [jsRule.use];
     const loader = uses[0];
 
-    t.true(loader.loader.includes('babel-loader'));
+    // Without mix.oxc() (or a Babel config) the default is Rspack's native swc.
+    t.is(loader.loader, 'builtin:swc-loader');
 });
 
 test('it auto-detects React and sets jsx options', async t => {

@@ -120,6 +120,26 @@ test('it adds the necessary fast refreshing dependencies', t => {
     t.true(dependencies.includes('react-refresh'));
 });
 
+test('it requires a Babel 8 compatible @babel/preset-react', t => {
+    const { Mix } = context(t);
+
+    /** @type {import('../../src/PackageDependency').DependencyObject[]} */
+    const objects = /** @type {any[]} */ (new ReactComponent(Mix).dependencies()).filter(
+        dependency => typeof dependency === 'object'
+    );
+    const presetReact = objects.find(dependency =>
+        dependency.package.startsWith('@babel/preset-react@')
+    );
+
+    if (!presetReact || !presetReact.check) {
+        return t.fail('@babel/preset-react is not declared with a version check');
+    }
+
+    t.is(presetReact.package, '@babel/preset-react@^8.0.0');
+    // The installed preset-react (8.x) passes the version check.
+    t.true(presetReact.check('@babel/preset-react'));
+});
+
 test('it adds the necessary fast refreshing webpack plugins', t => {
     const { Mix } = context(t);
 

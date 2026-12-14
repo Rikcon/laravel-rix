@@ -1,10 +1,10 @@
 # Autoprefixer
 
 - [Basic Usage](#basic-usage)
-- [Set Custom Autoprefixer Options](#set-custom-autoprefixer-options)
-- [Disable Autoprefixer](#disable-autoprefixer)
+- [Which Browsers Are Targeted](#which-browsers-are-targeted)
+- [Disable Vendor Prefixing](#disable-vendor-prefixing)
 
-By default, Mix will pipe all of your CSS through the popular [Autoprefixer PostCSS plugin](https://github.com/postcss/autoprefixer). As such, you are free to use the latest CSS 3 syntax with the understanding that we'll apply any necessary browser-prefixes automatically.
+By default, Mix adds any vendor prefixes your CSS needs, so you can write standard CSS and leave the browser-specific variants to the build. Laravel Rix does this with [LightningCSS](https://lightningcss.dev) rather than the Autoprefixer PostCSS plugin (the option is still called `autoprefixer` for compatibility). It normally runs as Rspack's native `builtin:lightningcss-loader`; see [CSS post-processing](css.md#post-processing-prefixing-and-minification).
 
 ### Basic Usage
 
@@ -13,19 +13,12 @@ Assuming your CSS entry file is:
 ```css
 /* src/app.css */
 
-@keyframes foo {
-   to {
-       background: red;
-   }
-}
-
-#selector {
-    animation: foo 2s;
+.card {
+    user-select: none;
 }
 ```
 
 If you add CSS compilation to your `webpack.mix.js` file...
-
 
 ```js
 // webpack.mix.js
@@ -33,49 +26,28 @@ If you add CSS compilation to your `webpack.mix.js` file...
 mix.css('src/app.css', 'dist');
 ```
 
-The generated output file will automatically add any necessary CSS browser-prefixes, based on the latest global browser usage statistics.
+The generated file includes the prefixes needed by the targeted browsers:
 
 ```css
 /* dist/app.css */
 
-@-webkit-keyframes foo {
-   to {
-       background: red;
-   }
+.card {
+  -webkit-user-select: none;
+  user-select: none;
 }
-
-@keyframes foo {
-   to {
-       background: red;
-   }
-}
-
-#selector {
-    -webkit-animation: foo 2s;
-            animation: foo 2s;
-}
-
 ```
 
-### Set Custom Autoprefixer Options
+### Which Browsers Are Targeted
 
-The default settings should be fine in most scenarios, however, if you need to tweak the underlying 
-Autoprefixer configuration, reach for `mix.options()`.
+Prefixes are added for browsers with at least 0.25% global usage (the Browserslist query `>= .25%`).
 
-```js
-mix.postCss('src/app.css', 'dist')
-   .options({
-       autoprefixer: { remove: false } 
-   });
-```
+Unlike the original Laravel Mix, Autoprefixer options passed through `mix.options({ autoprefixer: { ... } })` are **not read**. Any object value simply means "prefixing on".
 
-### Disable Autoprefixer 
+### Disable Vendor Prefixing
 
-If you instead wish to disable autoprefixing entirely, set `autoprefixer` to `false`.
+If you wish to disable prefixing entirely, set `autoprefixer` to `false`. Production minification is controlled separately, with `cssNano`.
 
 ```js
 mix.postCss('src/app.css', 'dist')
    .options({ autoprefixer: false });
 ```
-
-All underlying Autoprefixer options [may be reviewed here](https://github.com/postcss/autoprefixer#options).

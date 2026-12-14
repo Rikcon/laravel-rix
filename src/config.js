@@ -3,7 +3,7 @@
 // yargs 18 ships a require-compatible build; `yargs/yargs` is the factory.
 const yargs = require('yargs/yargs');
 
-/** @typedef {import("@babel/core").TransformOptions} BabelConfig */
+/** @typedef {import("@babel/core").InputOptions} BabelConfig */
 
 /**
  *
@@ -63,6 +63,42 @@ module.exports = function (mix) {
          * @type {false|Record<string, any>}
          */
         autoprefixer: {},
+
+        /**
+         * Post-process CSS (vendor prefixing, production minification) with
+         * Rspack's native builtin:lightningcss-loader instead of postcss-loader.
+         * Mix falls back to postcss-loader automatically when PostCSS plugins
+         * are passed to Mix or the project root has a PostCSS config
+         * (postcss.config.*, .postcssrc*, or a "postcss" key in package.json).
+         * Set to false to always use postcss-loader.
+         *
+         * @type {boolean}
+         */
+        nativeCss: true,
+
+        /**
+         * Compile JavaScript with Rspack's native builtin:swc-loader (down to
+         * ES5, like Mix's Babel setup) instead of babel-loader. Mix falls back
+         * to Babel automatically when the project has a Babel config
+         * (babel.config.*, .babelrc*, or a "babel" key in package.json), when
+         * Babel options come from mix.babelConfig() or a component (React,
+         * Preact, extensions), or when mix.oxc() is used.
+         * Set to false to always use babel-loader.
+         *
+         * @type {boolean}
+         */
+        nativeJs: true,
+
+        /**
+         * Use Rspack's persistent filesystem cache (node_modules/.cache/laravel-rix)
+         * so repeat builds only redo what changed. The cache is invalidated
+         * automatically when the build config, Mix/Rspack versions, lockfile or
+         * Babel/PostCSS/Browserslist/TypeScript configs change.
+         * Set to false to disable.
+         *
+         * @type {boolean}
+         */
+        cache: true,
 
         /**
          * The public path for the build.

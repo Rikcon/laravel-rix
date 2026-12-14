@@ -12,7 +12,16 @@ module.exports = class React extends Component {
      * Required dependencies for the component.
      */
     dependencies() {
-        const dependencies = ['@babel/preset-react'];
+        // Mix runs Babel 8, and @babel/preset-react 7 refuses to load on it
+        // (`api.assertVersion(7)`), so require (and upgrade to) ^8.
+        /** @type {import('../PackageDependency').Dependency[]} */
+        const dependencies = [
+            {
+                package: '@babel/preset-react@^8.0.0',
+                check: (/** @type {string} */ name) =>
+                    semver.satisfies(require(`${name}/package.json`).version, '^8.0.0')
+            }
+        ];
 
         if (this.supportsFastRefreshing()) {
             return dependencies.concat([

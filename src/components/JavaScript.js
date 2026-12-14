@@ -2,6 +2,7 @@ const { globSync } = require('glob');
 const File = require('../File');
 const Assert = require('../Assert');
 const { Component } = require('./Component');
+const JsTransformLoader = require('../JsTransformLoader');
 
 module.exports = class JavaScript extends Component {
     /** @type {{entry: File[], output: File}[]} */
@@ -61,12 +62,8 @@ module.exports = class JavaScript extends Component {
             {
                 test: /\.(cjs|mjs|jsx?|tsx?)$/,
                 exclude: /(node_modules|bower_components)/,
-                use: [
-                    {
-                        loader: this.context.resolve('babel-loader'),
-                        options: this.context.config.babel()
-                    }
-                ]
+                // Native swc by default; babel-loader when Babel is needed.
+                use: [new JsTransformLoader(this.context).loader()]
             }
         ];
     }

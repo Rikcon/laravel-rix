@@ -85,7 +85,7 @@ Any of these operations are a cinch with Mix's component system.
 -   **webpackRules**: Rules to be merged with the underlying webpack rules.
 -   **webpackPlugins**: Plugins to be merged with the underlying webpack plugins array.
 -   **webpackConfig**: Override the underlying webpack configuration.
--   **babelConfig**: Additional Babel configuration that should be merged with Mix's defaults.
+-   **babelConfig**: Additional Babel configuration that should be merged with Mix's defaults. Returning Babel options switches JavaScript compilation from Rspack's native swc loader to Babel (see [How JavaScript Is Compiled](javascript.md#how-javascript-is-compiled)), so only use it when you need a Babel plugin.
 
 Below is a dummy component that will give you a better idea of how you'll construct your own components. For more examples, [refer to the very
 components that Mix uses behind the scenes](https://github.com/JeffreyWay/laravel-mix/tree/master/src/components).

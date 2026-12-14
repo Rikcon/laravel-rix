@@ -13,7 +13,9 @@ test('mix can be extended with new functionality as a callback', async t => {
     // @ts-ignore - No declaration merging with JSDoc
     mix.foobar('baz', 'buzz');
 
-    let config = await webpack.buildConfig();
+    // Mix adds `cache` (the persistent cache) after extensions have run.
+    // eslint-disable-next-line no-unused-vars
+    let { cache, ...config } = await webpack.buildConfig();
 
     t.true(registration.calledWith(config, 'baz', 'buzz'));
 });

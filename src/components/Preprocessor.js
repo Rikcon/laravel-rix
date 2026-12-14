@@ -2,7 +2,7 @@ const Assert = require('../Assert');
 const path = require('path');
 const File = require('../File');
 const CssWebpackConfig = require('./CssWebpackConfig');
-const PostCssPluginsFactory = require('../PostCssPluginsFactory');
+const CssTransformLoader = require('../CssTransformLoader');
 
 /** @typedef {import('../builder/Entry')} Entry */
 
@@ -51,7 +51,7 @@ module.exports = class Preprocessor extends Component {
     webpackLoaders(preprocessor) {
         let processUrls = this.shouldProcessUrls(preprocessor);
 
-        /** @type {import('webpack').RuleSetRule[]} */
+        /** @type {any[]} */
         let loaders = [
             ...CssWebpackConfig.afterLoaders({
                 context: this.context,
@@ -82,11 +82,8 @@ module.exports = class Preprocessor extends Component {
                     importLoaders: 1
                 }
             },
-            {
-                loader: this.context.resolve('postcss-loader'),
-                options: this.postCssLoaderOptions(preprocessor)
-            }
-        ];
+            this.cssTransformLoader(preprocessor)
+        ].filter(Boolean);
 
         if (preprocessor.type === 'sass' && processUrls) {
             loaders.push({
@@ -131,20 +128,17 @@ module.exports = class Preprocessor extends Component {
     }
 
     /**
-     * Generate the options object for the PostCSS Loader.
+     * The loader that prefixes/minifies the compiled CSS: Rspack's native
+     * LightningCSS loader, or postcss-loader when PostCSS plugins or a
+     * PostCSS config are in use (see CssTransformLoader).
      *
      * @param {Detail} preprocessor
      */
-    postCssLoaderOptions(preprocessor) {
-        return {
-            sourceMap: this.context.isUsing('sourcemaps'),
-            postcssOptions: {
-                plugins: new PostCssPluginsFactory(this.context).load(
-                    preprocessor.postCssPlugins
-                ),
-                hideNothingWarning: true
-            }
-        };
+    cssTransformLoader(preprocessor) {
+        return new CssTransformLoader(this.context).loader({
+            plugins: preprocessor.postCssPlugins,
+            sourceMap: this.context.isUsing('sourcemaps')
+        });
     }
 
     /**

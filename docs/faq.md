@@ -10,6 +10,10 @@ mix.setPublicPath('dist');
 
 This tells Mix the basic directory where all of your assets should be compiled to.
 
+### My build output looks stale.
+
+Laravel Rix caches builds in `node_modules/.cache/laravel-rix` and invalidates the cache automatically when your build config, lockfile or Babel/PostCSS/Browserslist/TypeScript configs change. If you still suspect stale output, delete that directory, or disable the cache with `mix.options({ cache: false })`. See [Build Cache](build-cache.md).
+
 ### My code isn't being minified.
 
 Minification will only be performed when your `NODE_ENV` is set to _production_. By default, this mode is set to development.

@@ -6,7 +6,7 @@ import { Options as GifsicleConfig } from 'imagemin-gifsicle';
 import { Options as MozjpegConfig } from 'imagemin-mozjpeg';
 import { Options as OptipngConfig } from 'imagemin-optipng';
 import { Options as SvgoConfig } from 'imagemin-svgo';
-import { TransformOptions as BabelConfig } from '@babel/core';
+import { InputOptions as BabelConfig } from '@babel/core';
 // import { TerserPluginOptions } from 'terser-webpack-plugin';
 import { TerserPluginOptions } from './terser';
 import { AcceptedPlugin } from 'postcss';
@@ -44,6 +44,31 @@ interface MixConfig {
      * option values are no longer read.
      **/
     autoprefixer?: false | Record<string, any>;
+
+    /**
+     * Post-process CSS (vendor prefixing, production minification) with Rspack's
+     * native `builtin:lightningcss-loader` instead of `postcss-loader`.
+     * Mix falls back to `postcss-loader` automatically when PostCSS plugins are
+     * passed to Mix or the project root has a PostCSS config. Defaults to true;
+     * set to false to always use `postcss-loader`.
+     **/
+    nativeCss?: boolean;
+
+    /**
+     * Compile JavaScript with Rspack's native `builtin:swc-loader` (down to ES5)
+     * instead of `babel-loader`. Mix falls back to Babel automatically when the
+     * project has a Babel config, when Babel options come from `mix.babelConfig()`
+     * or a component (React, Preact, extensions), or when `mix.oxc()` is used.
+     * Defaults to true; set to false to always use `babel-loader`.
+     **/
+    nativeJs?: boolean;
+
+    /**
+     * Use Rspack's persistent filesystem cache (`node_modules/.cache/laravel-rix`).
+     * Invalidated automatically when the build config or dependencies change.
+     * Defaults to true; set to false to disable.
+     **/
+    cache?: boolean;
 
     /** The public path for the build. */
     publicPath?: string;

@@ -4,6 +4,7 @@ let Entry = require('./Entry');
 let webpackRules = require('./webpack-rules');
 let webpackPlugins = require('./webpack-plugins');
 let webpackDefaultConfig = require('./webpack-default');
+const PersistentCache = require('./PersistentCache');
 
 class WebpackConfig {
     /**
@@ -46,6 +47,9 @@ class WebpackConfig {
 
         // Rebuild the chunks as the user may have changed things
         this.buildChunks();
+
+        // Last, so the cache fingerprint covers the user's overrides too.
+        new PersistentCache(this.mix).apply(this.webpackConfig);
 
         return this.webpackConfig;
     }

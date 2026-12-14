@@ -14,10 +14,10 @@ test('mix.ts()', async t => {
     t.true(extensions.includes('.ts'));
     t.true(extensions.includes('.tsx'));
 
-    // And babel transformations…
+    // And native swc transformations (Babel only when a Babel config needs it)…
     assert()
         .rule(config, rule => /** @type {RegExp} */ (rule.test).test('foo.tsx'))
-        .loader(/babel-loader/)
+        .loader(/builtin:swc-loader/)
         .exists();
 });
 
