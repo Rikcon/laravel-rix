@@ -2,6 +2,7 @@ const { Component } = require('./Component');
 const File = require('../File');
 const VueVersion = require('../VueVersion');
 const AppendVueStylesPlugin = require('../webpackPlugins/Css/AppendVueStylesPlugin');
+const { releaseScriptAstsFor } = require('../vue/releaseScriptAsts');
 
 module.exports = class Vue extends Component {
     version = 2;
@@ -80,6 +81,12 @@ module.exports = class Vue extends Component {
         const loaderPkg = this.version === 2 ? 'vue-loader15' : 'vue-loader16';
 
         this.context.resolver.alias('vue-loader', loaderPkg);
+
+        // Vue 2.7 + vue-loader 15 keep every SFC's Babel AST alive for the
+        // whole build; drop them (a no-op on Vue 2.6, which has no compileScript).
+        if (this.version === 2) {
+            releaseScriptAstsFor(this.context.paths.root());
+        }
     }
 
     /**

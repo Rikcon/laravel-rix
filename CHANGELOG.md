@@ -11,6 +11,14 @@
 - `mix.react()` now auto-installs `@babel/preset-react@^8` and asks you to upgrade an existing 7.x preset.
 - The `@babel/plugin-syntax-dynamic-import` peer dependency was removed.
 - TypeScript: Babel option types now come from Babel 8's own `InputOptions` (Babel 7's `TransformOptions` no longer exists).
+- **CSS post-processing uses the native LightningCSS loader by default** (new `nativeCss` option, default `true`). Mix falls back to `postcss-loader` automatically when PostCSS plugins are passed to Mix or the project root has a PostCSS config (`postcss.config.*`, `.postcssrc*`, or a `"postcss"` key in `package.json`). Output is equivalent but not always byte-identical (e.g. a selector list containing `:has()` may be wrapped in `:is(...)`). Set `mix.options({ nativeCss: false })` to keep the previous behaviour.
+
+### Performance
+
+- CSS is now prefixed and minified by Rspack's native `builtin:lightningcss-loader` instead of `postcss-loader` + `postcss-lightningcss`, taking that work off Node's single JS thread: about 6% faster production builds on a large Laravel + Vue 2 app (~2,900 SFCs). See [CSS post-processing](docs/css.md#post-processing-prefixing-and-minification).
+- Vue 2.7: Mix no longer keeps every single-file component's Babel AST alive for the whole build. vue-loader 15 caches each `compileScript()` result (including the script's AST) and never releases it; Mix now drops the unused ASTs. On a project with ~2,900 SFCs this cut the build's JS heap by about 23% (1,079 → 835 MB) and lowered peak memory, with byte-identical output. Vue 2.6 and Vue 3 are unaffected.
+- **Recommended:** if you don't rely on custom Babel plugins, call `mix.oxc()`. On the same project a production build took 23.6 s with Babel and 8.9 s with oxc. See [Faster Builds with oxc](docs/javascript.md#faster-builds-with-oxc).
+- Upstream upgrades (Rspack 2.3, oxc 0.138 and others) made that project's production build about 19% faster than 7.3.1 with `mix.oxc()`, and about 21% faster on the Babel path.
 
 ### Migrating your own Babel config
 

@@ -18,8 +18,8 @@ The power of Rspack, distilled for the rest of us.
 ### Highlights
 
 - **Rspack 2.0** under the hood instead of webpack — significantly faster builds.
-- **oxc** as an optional, near-instant replacement for Babel (`mix.oxc()`).
-- **LightningCSS** for vendor prefixing and CSS minification.
+- **oxc** as an optional, near-instant replacement for Babel (`mix.oxc()`) — recommended for large projects: about 2.6× faster production builds in our measurements. See [Faster Builds with oxc](docs/javascript.md#faster-builds-with-oxc).
+- **LightningCSS** for vendor prefixing and CSS minification, run natively by Rspack's `builtin:lightningcss-loader` (no PostCSS on the hot path). Mix falls back to PostCSS automatically when you use PostCSS plugins or a PostCSS config, and `mix.options({ nativeCss: false })` opts out. See [CSS post-processing](docs/css.md#post-processing-prefixing-and-minification).
 - The familiar Mix fluent API — `mix.js()`, `mix.sass()`, `mix.vue()`, etc.
 
 ## Requirements

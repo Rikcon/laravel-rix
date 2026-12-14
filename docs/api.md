@@ -232,6 +232,7 @@ mix.options({
     postCss: [],
     terser: {},
     autoprefixer: {},
+    nativeCss: true, // false: always use postcss-loader for CSS post-processing
     legacyNodePolyfills: false
 });
 ```

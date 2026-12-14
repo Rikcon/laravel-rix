@@ -65,6 +65,18 @@ module.exports = function (mix) {
         autoprefixer: {},
 
         /**
+         * Post-process CSS (vendor prefixing, production minification) with
+         * Rspack's native builtin:lightningcss-loader instead of postcss-loader.
+         * Mix falls back to postcss-loader automatically when PostCSS plugins
+         * are passed to Mix or the project root has a PostCSS config
+         * (postcss.config.*, .postcssrc*, or a "postcss" key in package.json).
+         * Set to false to always use postcss-loader.
+         *
+         * @type {boolean}
+         */
+        nativeCss: true,
+
+        /**
          * The public path for the build.
          *
          * @type {String}

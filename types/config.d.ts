@@ -45,6 +45,15 @@ interface MixConfig {
      **/
     autoprefixer?: false | Record<string, any>;
 
+    /**
+     * Post-process CSS (vendor prefixing, production minification) with Rspack's
+     * native `builtin:lightningcss-loader` instead of `postcss-loader`.
+     * Mix falls back to `postcss-loader` automatically when PostCSS plugins are
+     * passed to Mix or the project root has a PostCSS config. Defaults to true;
+     * set to false to always use `postcss-loader`.
+     **/
+    nativeCss?: boolean;
+
     /** The public path for the build. */
     publicPath?: string;
 
