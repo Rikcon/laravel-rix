@@ -5,10 +5,12 @@ import { context } from '../helpers/test.js';
 
 const hotFilePath = 'test/fixtures/app/dist/hot';
 
-test.afterEach(async () => await fs.unlink(hotFilePath).catch(() => {}));
-test.afterEach(async () => await fs.unlink(hotFilePath).catch(() => {}));
+// Each test's Disk.setup() chdir()s into its own temp disk, and the cwd is
+// process-wide, so tests that resolve the relative hot file path must not
+// run concurrently.
+test.afterEach.always(async () => await fs.unlink(hotFilePath).catch(() => {}));
 
-test('it creates a file to mark a request for hot reloading', async t => {
+test.serial('it creates a file to mark a request for hot reloading', async t => {
     const { mix, Mix, assert } = context(t);
 
     mix.options({ hmr: true });
@@ -22,7 +24,7 @@ test('it creates a file to mark a request for hot reloading', async t => {
     assert().file(hotFilePath).exists();
 });
 
-test('it reads HMR details from options', async t => {
+test.serial('it reads HMR details from options', async t => {
     const { mix, Mix, assert } = context(t);
 
     mix.options({

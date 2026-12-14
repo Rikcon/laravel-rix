@@ -111,7 +111,8 @@ module.exports = class Extract extends Component {
      */
     buildLibraryRegex(libraries = []) {
         let pattern = '(?<!node_modules)[\\\\/]node_modules[\\\\/]';
-        let extra = '';
+        /** @type {string} */
+        let extra;
 
         if (Array.isArray(libraries)) {
             extra = libraries.map(lib => `${lib}[\\\\/]`).join('|');

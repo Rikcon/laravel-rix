@@ -2,7 +2,7 @@ const js = require('@eslint/js');
 const tsParser = require('@typescript-eslint/parser');
 const globals = require('globals');
 
-// Flat config (ESLint 9). Replaces the legacy .eslintrc.js.
+// Flat config (ESLint 10; the only format it supports). Replaces the legacy .eslintrc.js.
 module.exports = [
     {
         ignores: [
