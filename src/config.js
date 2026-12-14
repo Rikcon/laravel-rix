@@ -3,7 +3,7 @@
 // yargs 18 ships a require-compatible build; `yargs/yargs` is the factory.
 const yargs = require('yargs/yargs');
 
-/** @typedef {import("@babel/core").TransformOptions} BabelConfig */
+/** @typedef {import("@babel/core").InputOptions} BabelConfig */
 
 /**
  *

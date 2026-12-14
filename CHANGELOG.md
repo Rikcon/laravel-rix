@@ -1,27 +1,49 @@
 # Changelog
 
+## 8.0.0 (unreleased)
+
+### Changed (breaking)
+
+- Upgraded to **Babel 8** (`@babel/core`, `@babel/preset-env`, `@babel/preset-react` 8). Babel 8 is ESM-only and requires Node.js 22.18+ / 24.11+ (Mix already requires 24.15+).
+- Mix's default Babel config is now just `@babel/preset-env` (`modules: false`, `forceAllTransforms: true`). Removed from the defaults:
+    - `@babel/plugin-syntax-dynamic-import` and `@babel/plugin-proposal-object-rest-spread`: the parser and `preset-env` already handle `import()` and object rest/spread, and both plugins refuse to load on Babel 8.
+    - `@babel/plugin-transform-runtime` (`helpers: false`): Babel 8 removed that option. Helpers (including the async/generator runtime) are still inlined, so compiled output is equivalent (only helper variable names differ).
+- `mix.react()` now auto-installs `@babel/preset-react@^8` and asks you to upgrade an existing 7.x preset.
+- The `@babel/plugin-syntax-dynamic-import` peer dependency was removed.
+- TypeScript: Babel option types now come from Babel 8's own `InputOptions` (Babel 7's `TransformOptions` no longer exists).
+
+### Migrating your own Babel config
+
+Your `.babelrc` / `babel.config.js` / `mix.babelConfig()` is merged into Mix's config, so it must be Babel 8 compatible:
+
+- Babel 7 plugins that call `api.assertVersion(7)` (most `@babel/plugin-proposal-*` and `@babel/plugin-syntax-*` packages) fail to load. Remove them if their syntax is now standard, or upgrade them to v8.
+- `@babel/preset-env`: `useBuiltIns` / `corejs` are removed (use `babel-plugin-polyfill-corejs3`), as are `loose` / `spec` (use top-level `assumptions`) and `bugfixes` (always on).
+- `@babel/plugin-transform-runtime`: `helpers`, `regenerator`, `corejs` and `useESModules` are removed.
+- If your own config replaces Mix's `@babel/preset-env` entry without `forceAllTransforms`, note that Babel 8's default `targets` is `defaults` (Babel 7 compiled for all browsers). Set `targets` or add a `.browserslistrc`.
+- See the [Babel 8 migration guide](https://babeljs.io/docs/v8-migration).
+
 ## 7.2.0
 
 ### Changed
 
--   Replaced **cssnano + autoprefixer** with **LightningCSS** via `postcss-lightningcss` — significantly faster CSS processing, autoprefixing, and minification in a single native pass
--   Replaced **sass** (Dart Sass JS) with **sass-embedded** — native binary compilation, much faster for large projects
--   Upgraded **sass-loader** from v12 to v16 for sass-embedded support
--   `autoprefixer: false` and `cssNano: false` config options continue to work (they control LightningCSS behavior)
+- Replaced **cssnano + autoprefixer** with **LightningCSS** via `postcss-lightningcss` — significantly faster CSS processing, autoprefixing, and minification in a single native pass
+- Replaced **sass** (Dart Sass JS) with **sass-embedded** — native binary compilation, much faster for large projects
+- Upgraded **sass-loader** from v12 to v16 for sass-embedded support
+- `autoprefixer: false` and `cssNano: false` config options continue to work (they control LightningCSS behavior)
 
 ### Notes
 
--   LightningCSS may produce slightly different CSS output than cssnano (e.g., color normalization `black` → `#000`, quoted URLs)
+- LightningCSS may produce slightly different CSS output than cssnano (e.g., color normalization `black` → `#000`, quoted URLs)
 
 ## 7.1.0
 
 ### Added
 
--   New `mix.oxc()` command — opt-in replacement for `babel-loader` using [oxc-transform](https://oxc.rs/docs/guide/usage/transformer.html) for significantly faster JS/TS compilation
--   Auto-detects `mix.react()` and `mix.preact()` and configures JSX transformation automatically
--   Removes `ts-loader` when active — oxc handles TypeScript natively
--   Added `oxc-webpack-loader`, `oxc-transform`, and `@oxc-project/runtime` as dependencies
--   TypeScript type definitions for `mix.oxc()` and `OxcConfig`
+- New `mix.oxc()` command — opt-in replacement for `babel-loader` using [oxc-transform](https://oxc.rs/docs/guide/usage/transformer.html) for significantly faster JS/TS compilation
+- Auto-detects `mix.react()` and `mix.preact()` and configures JSX transformation automatically
+- Removes `ts-loader` when active — oxc handles TypeScript natively
+- Added `oxc-webpack-loader`, `oxc-transform`, and `@oxc-project/runtime` as dependencies
+- TypeScript type definitions for `mix.oxc()` and `OxcConfig`
 
 ### Usage
 
@@ -38,31 +60,31 @@ mix.js('src/app.js', 'dist').oxc({ target: 'es2020' });
 
 ### Notes
 
--   `mix.babelConfig()`, `.babelrc`, and component `babelConfig()` methods are bypassed when oxc is active — oxc uses its own configuration format
--   This is an opt-in feature; existing babel-loader behavior is unchanged unless `mix.oxc()` is called
+- `mix.babelConfig()`, `.babelrc`, and component `babelConfig()` methods are bypassed when oxc is active — oxc uses its own configuration format
+- This is an opt-in feature; existing babel-loader behavior is unchanged unless `mix.oxc()` is called
 
 ## 7.0.0
 
 ### Changed
 
--   Transitioned to Rspack-compatible architecture
+- Transitioned to Rspack-compatible architecture
 
 ## 6.0.14
 
--   `BabelConfig.fetchBabelRc` / `static BabelConfig.default` / `static BabelConfig.generate` have all been deprecated. They are no longer used by Mix itself but remain for backwards compatability.
--   `MixDefinitionsPlugin.getDefinitions` and `static MixDefinitionsPlugin.build` have been deprecated. They are no longer used by Mix itself but remain for backwards compatability.
--   `static Chunks._instance` / `static Chunks.instance()` / `static Chunks.reset()` are now deprecated and will be removed in a future release.
--   The static methods on `HotReloading` are now deprecated. They have been replaced with instance methods.
--   The use of the globals `Mix`, `Config`, and `webpackConfig` are now deprecated and will warn on use in Mix v7.
+- `BabelConfig.fetchBabelRc` / `static BabelConfig.default` / `static BabelConfig.generate` have all been deprecated. They are no longer used by Mix itself but remain for backwards compatability.
+- `MixDefinitionsPlugin.getDefinitions` and `static MixDefinitionsPlugin.build` have been deprecated. They are no longer used by Mix itself but remain for backwards compatability.
+- `static Chunks._instance` / `static Chunks.instance()` / `static Chunks.reset()` are now deprecated and will be removed in a future release.
+- The static methods on `HotReloading` are now deprecated. They have been replaced with instance methods.
+- The use of the globals `Mix`, `Config`, and `webpackConfig` are now deprecated and will warn on use in Mix v7.
 
 We are working toward an API for access to `Mix` for extensions that does not assume that it is a global or that it is the same instance in all cases.
 
 In the mean time:
 
--   Uses of `Chunks.instance()` may be replaced with `Mix.chunks`
--   Uses of `Config` may be replaced with `Mix.config`
--   Uses of `webpackConfig` may be replaced with `Mix.webpackConfig`
--   Uses of `HotReloading.*` methods `Mix.hot.*`
+- Uses of `Chunks.instance()` may be replaced with `Mix.chunks`
+- Uses of `Config` may be replaced with `Mix.config`
+- Uses of `webpackConfig` may be replaced with `Mix.webpackConfig`
+- Uses of `HotReloading.*` methods `Mix.hot.*`
 
 ## 6.0
 
@@ -70,21 +92,21 @@ In the mean time:
 
 ### Added
 
--   Support for webpack 5
--   New `npx mix` executable for triggering your build
--   Support for Vue 3 applications
--   Support for PostCSS 8
--   New `mix.vue()` and `mix.react()` commands
--   New `mix.alias()` command ([Learn More](https://github.com/JeffreyWay/laravel-mix/blob/master/docs/aliases.md))
--   Support for changing the webpack manifest output path ([Learn More](https://github.com/JeffreyWay/laravel-mix/blob/master/docs/extract.md#customizing-the-runtime-chunk-manifestjs-path))
--   New `mix.before()` hook ([Learn More](https://github.com/JeffreyWay/laravel-mix/blob/master/docs/event-hooks.md#run-a-function-before-webpack-compiles))
--   Improved `mix.combine()` wildcard support
--   Improved `mix.extract()` priority and tree-shaking logic
+- Support for webpack 5
+- New `npx mix` executable for triggering your build
+- Support for Vue 3 applications
+- Support for PostCSS 8
+- New `mix.vue()` and `mix.react()` commands
+- New `mix.alias()` command ([Learn More](https://github.com/JeffreyWay/laravel-mix/blob/master/docs/aliases.md))
+- Support for changing the webpack manifest output path ([Learn More](https://github.com/JeffreyWay/laravel-mix/blob/master/docs/extract.md#customizing-the-runtime-chunk-manifestjs-path))
+- New `mix.before()` hook ([Learn More](https://github.com/JeffreyWay/laravel-mix/blob/master/docs/event-hooks.md#run-a-function-before-webpack-compiles))
+- Improved `mix.combine()` wildcard support
+- Improved `mix.extract()` priority and tree-shaking logic
 
 ### Changed
 
--   Fixed "empty CSS file" extraction bug when using dynamic imports
--   Fixed `mix.ts()` TypeScript bug that skipped Babel transformation in certain cases
--   Fixed and improved PostCSS plugin autoloading and merging
--   Fixed an issue related to hot module reloading when versioning is enabled
--   Added TypeScript types for API
+- Fixed "empty CSS file" extraction bug when using dynamic imports
+- Fixed `mix.ts()` TypeScript bug that skipped Babel transformation in certain cases
+- Fixed and improved PostCSS plugin autoloading and merging
+- Fixed an issue related to hot module reloading when versioning is enabled
+- Added TypeScript types for API

@@ -22,8 +22,13 @@ test.serial('Default Babel plugins/presets are set', async t => {
 
     await webpack.compile();
 
-    t.true(babelConfig.hasPlugin('@babel/plugin-proposal-object-rest-spread'));
     t.true(babelConfig.hasPreset('@babel/preset-env'));
+
+    // Plugins that Babel 8 refuses to load (and that preset-env / the
+    // parser already cover) are no longer part of the defaults.
+    t.false(babelConfig.hasPlugin('@babel/plugin-syntax-dynamic-import'));
+    t.false(babelConfig.hasPlugin('@babel/plugin-proposal-object-rest-spread'));
+    t.false(babelConfig.hasPlugin('@babel/plugin-transform-runtime'));
 });
 
 test.serial('Babel reads the project .babelrc / config files', async t => {
@@ -33,7 +38,7 @@ test.serial('Babel reads the project .babelrc / config files', async t => {
     const configFile = disk.join('/.testbabelrc');
 
     await fs().stub({
-        [configFile]: '{ "plugins": ["@babel/plugin-syntax-dynamic-import"] }'
+        [configFile]: '{ "plugins": ["@babel/plugin-transform-arrow-functions"] }'
     });
 
     mix.js(`test/fixtures/app/src/js/app.js`, 'js');
@@ -43,7 +48,7 @@ test.serial('Babel reads the project .babelrc / config files', async t => {
 
     await webpack.compile();
 
-    t.true(babelConfig.hasPlugin('@babel/plugin-syntax-dynamic-import'));
+    t.true(babelConfig.hasPlugin('@babel/plugin-transform-arrow-functions'));
 });
 
 test.serial('Babel config files can be read from the project root', async t => {
@@ -78,7 +83,7 @@ test.serial(
 
         await fs().stub({
             [configFile]:
-                '{ "presets": [ ["@babel/preset-env", {"useBuiltIns": "usage", "corejs": 3}] ] }'
+                '{ "presets": [ ["@babel/preset-env", {"targets": "defaults", "modules": "commonjs"}] ] }'
         });
 
         mix.js(`test/fixtures/app/src/js/app.js`, 'js');
@@ -93,7 +98,7 @@ test.serial(
 
         t.is(1, presets.length);
         t.true(babelConfig.hasPreset('@babel/preset-env'));
-        t.deepEqual({ useBuiltIns: 'usage', corejs: 3 }, presets[0].options);
+        t.deepEqual({ targets: 'defaults', modules: 'commonjs' }, presets[0].options);
     }
 );
 
@@ -115,6 +120,6 @@ test.serial('Babel config from Mix extensions is merged with the defaults', asyn
 
     await webpack.compile();
 
-    t.true(babelConfig.hasPlugin('@babel/plugin-proposal-object-rest-spread'));
+    t.true(babelConfig.hasPreset('@babel/preset-env'));
     t.true(babelConfig.hasPlugin('@babel/plugin-transform-sticky-regex'));
 });

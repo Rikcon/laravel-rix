@@ -31,8 +31,8 @@ export function recordConfigsImpl(loader) {
 
     /**
      *
-     * @param {keyof import('@babel/core').TransformOptions} key
-     * @returns {import('@babel/core').ConfigItem[]}
+     * @param {keyof import('@babel/core').InputOptions} key
+     * @returns {import('@babel/core').ConfigItem<unknown>[]}
      */
     function getConfigItems(key) {
         const tmp = [];
@@ -47,9 +47,9 @@ export function recordConfigsImpl(loader) {
 
     /**
      *
-     * @param {keyof import('@babel/core').TransformOptions} key
+     * @param {keyof import('@babel/core').InputOptions} key
      * @param {string} name
-     * @returns {import('@babel/core').ConfigItem|null}
+     * @returns {import('@babel/core').ConfigItem<unknown>|null}
      */
     function getConfigItem(key, name) {
         for (const item of getConfigItems(key)) {
