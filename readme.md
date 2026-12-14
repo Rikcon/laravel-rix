@@ -24,7 +24,7 @@ The power of Rspack, distilled for the rest of us.
 
 ## Requirements
 
-- **Node.js >= 24**
+- **Node.js >= 24.15**
 
 ## Installation
 
