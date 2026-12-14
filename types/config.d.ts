@@ -54,6 +54,22 @@ interface MixConfig {
      **/
     nativeCss?: boolean;
 
+    /**
+     * Compile JavaScript with Rspack's native `builtin:swc-loader` (down to ES5)
+     * instead of `babel-loader`. Mix falls back to Babel automatically when the
+     * project has a Babel config, when Babel options come from `mix.babelConfig()`
+     * or a component (React, Preact, extensions), or when `mix.oxc()` is used.
+     * Defaults to true; set to false to always use `babel-loader`.
+     **/
+    nativeJs?: boolean;
+
+    /**
+     * Use Rspack's persistent filesystem cache (`node_modules/.cache/laravel-rix`).
+     * Invalidated automatically when the build config or dependencies change.
+     * Defaults to true; set to false to disable.
+     **/
+    cache?: boolean;
+
     /** The public path for the build. */
     publicPath?: string;
 

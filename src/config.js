@@ -77,6 +77,30 @@ module.exports = function (mix) {
         nativeCss: true,
 
         /**
+         * Compile JavaScript with Rspack's native builtin:swc-loader (down to
+         * ES5, like Mix's Babel setup) instead of babel-loader. Mix falls back
+         * to Babel automatically when the project has a Babel config
+         * (babel.config.*, .babelrc*, or a "babel" key in package.json), when
+         * Babel options come from mix.babelConfig() or a component (React,
+         * Preact, extensions), or when mix.oxc() is used.
+         * Set to false to always use babel-loader.
+         *
+         * @type {boolean}
+         */
+        nativeJs: true,
+
+        /**
+         * Use Rspack's persistent filesystem cache (node_modules/.cache/laravel-rix)
+         * so repeat builds only redo what changed. The cache is invalidated
+         * automatically when the build config, Mix/Rspack versions, lockfile or
+         * Babel/PostCSS/Browserslist/TypeScript configs change.
+         * Set to false to disable.
+         *
+         * @type {boolean}
+         */
+        cache: true,
+
+        /**
          * The public path for the build.
          *
          * @type {String}

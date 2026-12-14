@@ -18,6 +18,8 @@ test.serial('mix.babelConfig() can be used to merge custom Babel options.', asyn
 test.serial('Default Babel plugins/presets are set', async t => {
     const { mix, webpack, babelConfig } = context(t);
 
+    // Babel is only used when needed; force it to check its defaults.
+    mix.options({ nativeJs: false });
     mix.js(`test/fixtures/app/src/js/app.js`, 'js');
 
     await webpack.compile();

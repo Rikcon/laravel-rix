@@ -233,6 +233,8 @@ mix.options({
     terser: {},
     autoprefixer: {},
     nativeCss: true, // false: always use postcss-loader for CSS post-processing
+    nativeJs: true, // false: always compile JavaScript with babel-loader
+    cache: true, // false: disable the persistent build cache
     legacyNodePolyfills: false
 });
 ```
