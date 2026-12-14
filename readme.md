@@ -17,7 +17,7 @@ The power of Rspack, distilled for the rest of us.
 
 ### Highlights
 
-- **Rspack 2.0** under the hood instead of webpack — significantly faster builds.
+- **Rspack 2.3** under the hood instead of webpack — significantly faster builds.
 - **Native JavaScript compilation**: Rspack's `builtin:swc-loader` compiles to ES5 instead of Babel, about 2.6× faster production builds in our measurements. Mix falls back to Babel automatically when your project has a Babel config or uses `mix.react()`/`mix.babelConfig()`; `mix.options({ nativeJs: false })` opts out, and **oxc** (`mix.oxc()`) is available as an alternative. See [How JavaScript Is Compiled](docs/javascript.md#how-javascript-is-compiled).
 - **Persistent build cache**: repeat builds only redo what changed (an unchanged production build of a large app: 8.4 s → 1.8 s). Invalidated automatically when your config or dependencies change. See [Build Cache](docs/build-cache.md).
 - **LightningCSS** for vendor prefixing and CSS minification, run natively by Rspack's `builtin:lightningcss-loader` (no PostCSS on the hot path). Mix falls back to PostCSS automatically when you use PostCSS plugins or a PostCSS config, and `mix.options({ nativeCss: false })` opts out. See [CSS post-processing](docs/css.md#post-processing-prefixing-and-minification).
@@ -44,6 +44,16 @@ mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
     .version();
 ```
+
+## Upgrading from 7.x
+
+8.0 is a major release. Most projects need no changes, but check these:
+
+- **Node.js 24.15+** is required.
+- **Babel 8**: Mix now uses Babel only when your project needs it (a Babel config, `mix.react()`, `mix.babelConfig()`). If it does, your Babel plugins and options must be Babel 8 compatible.
+- **New defaults**: JavaScript is compiled with Rspack's native swc loader, CSS is post-processed with its native LightningCSS loader, and builds are cached in `node_modules/.cache/laravel-rix`. Opt out with `mix.options({ nativeJs: false, nativeCss: false, cache: false })`.
+
+See the [CHANGELOG](CHANGELOG.md) for details and migration notes.
 
 ## Documentation
 

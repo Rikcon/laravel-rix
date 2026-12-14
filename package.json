@@ -15,10 +15,13 @@
         "prepare": "husky"
     },
     "bin": {
-        "mix": "./bin/cli.js",
-        "laravel-rix": "./bin/cli.js"
+        "mix": "bin/cli.js",
+        "laravel-rix": "bin/cli.js"
     },
-    "repository": "Rikcon/laravel-rix",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Rikcon/laravel-rix.git"
+    },
     "bugs": {
         "url": "https://github.com/Rikcon/laravel-rix/issues"
     },
@@ -40,7 +43,8 @@
         "icons",
         "setup",
         "src",
-        "types"
+        "types",
+        "CHANGELOG.md"
     ],
     "dependencies": {
         "@babel/core": "^8.1.7",

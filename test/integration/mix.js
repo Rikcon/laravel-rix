@@ -1,4 +1,5 @@
 import test from 'ava';
+import fs from 'fs-extra';
 import Koa from 'koa';
 import serveFilesFrom from 'koa-static';
 import { chromium } from 'playwright';
@@ -112,6 +113,36 @@ test.serial('compiling js and css together', async t => {
         'style: rgb(255, 119, 0)',
         'style: rgb(119, 204, 51)',
         'async component style: rgb(255, 119, 0) rgb(255, 119, 0)'
+    ]);
+});
+
+test.serial('native JS (swc, ES5) output runs in the browser', async t => {
+    const { mix, Mix, webpack, disk } = context(t);
+
+    await setupVueAliases(3, Mix);
+
+    // No mix.react() and no Babel config: Mix compiles with builtin:swc-loader.
+    mix.js('test/fixtures/integration/src/js/app-native.js', 'js/app.js');
+    mix.vue({ extractStyles: 'css/vue-styles.css' });
+    mix.extract();
+
+    await webpack.compile();
+
+    const out = await fs.readFile(
+        disk.join('test/fixtures/integration/dist/js/app.js'),
+        'utf8'
+    );
+
+    // swc's ES5 helpers (Babel's would be `_classCallCheck`).
+    t.true(out.includes('_class_call_check'));
+    t.false(/class Greeter/.test(out));
+
+    await assertProducesLogs(t, [
+        'loaded: app.js',
+        'run: app.js',
+        'loaded: dynamic.js',
+        'run: dynamic.js',
+        'native: hi native 1 {"a":1,"b":[2,4]}'
     ]);
 });
 

@@ -1,9 +1,10 @@
 # Changelog
 
-## 8.0.0 (unreleased)
+## 8.0.0 (2026-12-14)
 
 ### Changed (breaking)
 
+- **Node.js >= 24.15** is required (was >= 24.0), for `node-notifier` 12.
 - Upgraded to **Babel 8** (`@babel/core`, `@babel/preset-env`, `@babel/preset-react` 8). Babel 8 is ESM-only and requires Node.js 22.18+ / 24.11+ (Mix already requires 24.15+).
 - Mix's default Babel config is now just `@babel/preset-env` (`modules: false`, `forceAllTransforms: true`). Removed from the defaults:
     - `@babel/plugin-syntax-dynamic-import` and `@babel/plugin-proposal-object-rest-spread`: the parser and `preset-env` already handle `import()` and object rest/spread, and both plugins refuse to load on Babel 8.
@@ -14,6 +15,17 @@
 - **JavaScript is compiled with Rspack's native `builtin:swc-loader` by default** (new `nativeJs` option, default `true`), down to ES5 like Mix's Babel setup. Mix falls back to `babel-loader` automatically when the project has a Babel config (`babel.config.*`, `.babelrc*`, or a `"babel"` key in `package.json`), when Babel options come from `mix.babelConfig()` or a component (`mix.react()`, `mix.preact()`, extensions), or when `mix.oxc()` is used. Output is equivalent but not byte-identical to Babel's. Set `mix.options({ nativeJs: false })` to keep the previous behaviour.
 - **Rspack's persistent build cache is enabled by default** (new `cache` option, default `true`), stored in `node_modules/.cache/laravel-rix/<mode>`. `cache.version` is a fingerprint of the final build config, because Rspack doesn't key cached modules by loader options (otherwise e.g. toggling `autoprefixer` served stale CSS). Disable with `mix.options({ cache: false })`; a `cache` you set yourself is left alone. See [Build Cache](docs/build-cache.md).
 - **CSS post-processing uses the native LightningCSS loader by default** (new `nativeCss` option, default `true`). Mix falls back to `postcss-loader` automatically when PostCSS plugins are passed to Mix or the project root has a PostCSS config (`postcss.config.*`, `.postcssrc*`, or a `"postcss"` key in `package.json`). Output is equivalent but not always byte-identical (e.g. a selector list containing `:has()` may be wrapped in `:is(...)`). Set `mix.options({ nativeCss: false })` to keep the previous behaviour.
+
+### Changed
+
+- Rspack 2.0 → **2.3** (`@rspack/core` and `@rspack/cli` 2.3.7, `@rspack/dev-server` 2.2.3). The `@rspack/core`/`@rspack/cli` peer range is now `^2.3.0`.
+- OS notifications now use a built-in plugin on `node-notifier` 12, whose `terminal-notifier` runs natively on Apple Silicon. `webpack-notifier` bundled an Intel-only build that needs Rosetta, which macOS 28 removes. The notification icon, broken since the rename, is fixed too.
+- File watching for tasks (`mix.copy()`, `mix.combine()`, ...) uses chokidar 6. Editors that save through a temp file and rename are handled natively; polling uses chokidar's `backend: 'polling'`.
+- Dependencies refreshed, including oxc-transform 0.138, sass-embedded 1.109, lightningcss 1.33, dotenv 18, glob 15 and chalk 6.
+
+### Removed
+
+- The `webpack-notifier` dependency (replaced by the built-in notifier).
 
 ### Performance
 
