@@ -61,7 +61,7 @@
         "@types/imagemin-svgo": "^8.0.1",
         "babel-loader": "^10.1.1",
         "chalk": "^6.0.1",
-        "chokidar": "^5.0.0",
+        "chokidar": "^6.0.1",
         "clean-css": "^5.3.3",
         "cli-table3": "^0.6.5",
         "collect.js": "^4.36.1",

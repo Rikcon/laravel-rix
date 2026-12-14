@@ -24,16 +24,19 @@ jobs:
                 os: [ubuntu-latest, windows-latest]
 
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v7
 
             - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v3
+              uses: actions/setup-node@v7
               with:
                   cache: 'npm'
                   node-version: ${{ matrix.node-version }}
 
             - name: Install Dependencies
-              run: npm ci --legacy-peer-deps
+              run: npm ci
+
+            - name: Install Playwright browser
+              run: npx playwright install --with-deps chromium
 
             - name: Run Tests
               run: npm test
